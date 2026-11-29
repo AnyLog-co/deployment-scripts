@@ -21,7 +21,6 @@ if !enable_debug == true then set debug on
 
 if $DISABLE_CLI == true then set cli off
 
-
 :check-container:
 set is_docker = false
 set is_k8s = false
@@ -58,7 +57,6 @@ else if !license_key then company_name = from !license_key[256:] bring [company]
 # Company + hostname used in name definition if no node / cluster name provided
 node_hostname     = python !hostname.lower().replace(' ', '_').strip()
 if !company_name then node_company_name = python !company_name.lower().replace(' ', '_').replace('.', '_').strip()
-
 
 
 :general-params:

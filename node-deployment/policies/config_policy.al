@@ -76,10 +76,9 @@ else if !node_type == master or !node_type == query then goto master-query
 if !node_type == generic then
 <do set policy new_policy [config][script] = [
     "process !local_scripts/node-deployment/database/deploy_database.al",
-    "run scheduler 1",
-    
-    "process !local_scripts/orchestrator/orchestrator.al",
     "process !local_scripts/node-deployment/policies/node_name.al",
+    "run scheduler 1",
+    "process !local_scripts/orchestrator/orchestrator.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_node_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_syslog_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",
@@ -93,10 +92,9 @@ if !node_type == master or !node_type == query then
 <do set policy new_policy [config][script] = [
     "process !local_scripts/node-deployment/database/deploy_database.al",
     "process !local_scripts/node-deployment/connect_blockchain.al",
+    "process !local_scripts/node-deployment/policies/node_name.al",
     "process !local_scripts/orchestrator/orchestrator.al",
     "process !local_scripts/node-deployment/policies/node_policy.al",
-    "run blockchain sync",
-    "blockchain reload metadata",
     "run scheduler 1",
     "if $FORCE_DISABLE_ALL != true and !enable_mqtt == true then process !local_scripts/data-generator/data_generator.al",
     "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true then process !local_scripts/node-deployment/local_script.al"
@@ -111,10 +109,9 @@ if !node_type == publisher then
 <do set policy new_policy [config][script] = [
     "process !local_scripts/node-deployment/database/deploy_database.al",
     "process !local_scripts/node-deployment/connect_blockchain.al",
+    "process !local_scripts/node-deployment/policies/node_name.al",
     "process !local_scripts/orchestrator/orchestrator.al",
     "process !local_scripts/node-deployment/policies/node_policy.al",
-    "run blockchain sync",
-    "blockchain reload metadata",
     "run scheduler 1",
     "set buffer threshold where time=!threshold_time and volume=!threshold_volume and write_immediate=false",
     "run streamer",
@@ -133,11 +130,10 @@ do goto publish-policy
 <set policy new_policy [config][script] = [
     "process !local_scripts/node-deployment/database/deploy_database.al",
     "process !local_scripts/node-deployment/connect_blockchain.al",
+    "process !local_scripts/node-deployment/policies/node_name.al",
     "process !local_scripts/orchestrator/orchestrator.al",
     "process !local_scripts/node-deployment/policies/cluster_policy.al",
     "process !local_scripts/node-deployment/policies/node_policy.al",
-    "run blockchain sync",
-    "blockchain reload metadata",
     "run scheduler 1",
     "set buffer threshold where time=!threshold_time and volume=!threshold_volume and write_immediate=!write_immediate",
     "run streamer",
