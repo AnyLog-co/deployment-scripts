@@ -216,6 +216,10 @@ env_ledger_port = python !env_ledger.split(":")[1]
 if !is_docker == true and (!env_ledger_ip == 127.0.0.1 or !env_ledger_ip == localhost) then env_ledger_ip = host.docker.internal
 # k8s: 127.0.0.1 is the pod itself -> require a Service name instead of rewriting
 
+# allow user to replace `host.docker.internal` with the local IP of the machine
+if $USE_PHYSICAL_IP and !env_ledger_ip == host.docker.internal and !overlay_ip then env_ledger_ip = !overlay_ip
+else if $USE_PHYSICAL_IP and !env_ledger_ip == host.docker.internal then env_ledger_ip = !ip
+
 ledger_conn = !env_ledger_ip + ":" + !env_ledger_port
 
 :authentication:
