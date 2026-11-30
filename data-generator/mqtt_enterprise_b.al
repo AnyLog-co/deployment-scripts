@@ -32,15 +32,15 @@ on error goto msg-client-error
     topic=(
         name="proveit/Enterprise B/Site1/#" and
         dbms = !msg_dbms and
-        dynamic = true
+        auto_uns=true
     ) and topic=(
         name="proveit/Enterprise B/Site2/#" and
         dbms = !msg_dbms and
-        dynamic = true
+        auto_uns=true
     ) and topic=(
         name="proveit/Enterprise B/Site3/#" and
         dbms = !msg_dbms and
-        dynamic = true
+        auto_uns=true
     )>
 
 :end-script:
