@@ -37,7 +37,7 @@ else if !msg_topic == "proveit/Enterprise A/Dallas/#" then process !local_script
          !msg_topic == "proveit/Enterprise B/Site2/#" or
          !msg_topic == "proveit/Enterprise B/Site3/#" then
     process !local_scripts/data-generator/mqtt_enterprise_b.al>
-else if !msg_topic == "proveit/Enterprise C/#" then !local_scripts/data-generator/mqtt_enterprise_c.al
+else if !msg_topic == "proveit/Enterprise C/#" then process !local_scripts/data-generator/mqtt_enterprise_c.al
 
 
 :end-script:
