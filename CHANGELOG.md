@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 916b5f8 -->
+<!-- last-processed: 3fecb5f -->
+
+<!-- os-dev: 3fecb5f (2026-12-01) -->
+
+* **Ori Shadmon** (2026-11-30)
+  * Node deployment: external service configs
+  * Node deployment / Policies: external service configs
 
 <!-- os-dev: 916b5f8 (2026-11-30) -->
 
