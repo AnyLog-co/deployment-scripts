@@ -533,6 +533,7 @@ if $OPCUA_FREQUENCY then opcua_frequency = $OPCUA_FREQUENCY
 
 :other-settings:
 set deploy_local_script = false
+set deploy_external_script = false
 set create_table = true
 set update_tsd_info = true
 set archive = true
@@ -552,8 +553,8 @@ table_file_location = file_name[1]
 threshold_time = 60 seconds
 threshold_volume = 10KB
 
-if $DEPLOY_LOCAL_SCRIPT == true then set deploy_local_script=true
-
+if $DEPLOY_LOCAL_SCRIPT == true     then set deploy_local_script=true
+if $DEPLOY_EXTERNAL_SCRIPT == true  then set deploy_external_script=true
 
 if $COMPRESS_FILE == false then set compress_file=false
 if $WRITE_IMMEDIATE == false then set write_immediate=false

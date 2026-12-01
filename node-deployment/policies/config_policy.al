@@ -16,7 +16,7 @@
 #                   'run scheduler 1',
 #                   'run blockchain sync where source=!blockchain_source and time=!blockchain_sync and dest=!blockchain_source != master and connection=!ledger_conn',
 #                   'process !local_scripts/node-deployment/policies/monitoring_policy.al',
-#                   'if !deploy_local_script == true then process !local_scripts/node-deployment/loca'l_script.al'
+#                   'if !deploy_local_script == true    then process !local_scripts/node-deployment/loca'l_script.al'
 #               ],
 #              'id' : 'fd547a557d63e18d10335d8df59c2cfb',
 #              'date' : '2024-02-05T01:14:22.204991Z',
@@ -83,7 +83,8 @@ if !node_type == generic then
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_syslog_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",
 
-    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true then process !local_scripts/node-deployment/local_script.al"
+    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 do goto publish-policy
 
@@ -97,7 +98,8 @@ if !node_type == master or !node_type == query then
     "process !local_scripts/node-deployment/policies/node_policy.al",
     "run scheduler 1",
     "if $FORCE_DISABLE_ALL != true and !enable_mqtt == true then process !local_scripts/data-generator/data_generator.al",
-    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true then process !local_scripts/node-deployment/local_script.al"
+    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 
 do goto publish-policy
@@ -122,7 +124,8 @@ if !node_type == publisher then
     "process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",
     "if $FORCE_DISABLE_ALL != true and  !enable_mqtt == true then process !local_scripts/data-generator/data_generator.al",
     "if $FORCE_DISABLE_ALL != true and !enable_video_streaming == true then process !local_scripts/southbound-video-streaming/video_ai.al",
-    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true then process !local_scripts/node-deployment/local_script.al"
+    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 do goto publish-policy
 
@@ -147,7 +150,8 @@ do goto publish-policy
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_node_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_syslog_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",
-    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true then process !local_scripts/node-deployment/local_script.al"
+    "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 
 :publish-policy:
