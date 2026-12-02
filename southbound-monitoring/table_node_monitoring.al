@@ -86,11 +86,11 @@ print "Failed to sign cluster policy"
 goto terminate-scripts
 
 :prepare-policy-error:
-print "Failed to prepare member cluster policy for publishing on blockchain"
+print "Failed to prepare table policy for publishing on blockchain"
 goto terminate-scripts
 
 :declare-policy-error:
-print "Failed to declare cluster policy on blockchain"
+print "Failed to declare table policy on blockchain"
 goto terminate-scripts
 
 :policy-error:
