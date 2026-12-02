@@ -59,15 +59,13 @@ max_nodes = from $LICENSE_KEY[256:]  bring [max_nodes]
 
 :create-license:
 on error ignore
-<new_policy = {
-    "license": {
-        "company": !owner,
-        "expiration": !expiration,
-        "type": !license_type,
-        "activation_key": !license_key_num,
-        "max_nodes": !max_nodes.int
-    }
-}>
+new_policy = ""
+set policy new_policy [license] = {}
+if !owner           then set policy new_policy [license][company]           = !owner
+if !expiration      then set policy new_policy [license][expiration]        = !expiration
+if !license_type    then set policy new_policy [license][type]              = !license_type
+if !license_key_num then set policy new_policy [license][activation_key]    = !license_key_num
+if !max_nodes.int   then set policy new_policy [license][max_nodes]         = !max_nodes.int
 
 :publish-policy:
 
@@ -102,11 +100,11 @@ print "Failed to sign cluster policy"
 goto terminate-scripts
 
 :prepare-policy-error:
-print "Failed to prepare member cluster policy for publishing on blockchain"
+print "Failed to prepare license policy for publishing on blockchain"
 goto terminate-scripts
 
 :declare-policy-error:
-print "Failed to declare cluster policy on blockchain"
+print "Failed to declare license policy on blockchain"
 goto terminate-scripts
 
 :set-license-error:
