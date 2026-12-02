@@ -68,27 +68,6 @@ end script
 :terminate-scripts:
 exit scripts
 
-:test-policy-error:
-echo "Invalid JSON format, cannot declare policy"
-goto end-script
-
-:sign-policy-error:
-print "Failed to sign cluster policy"
-goto terminate-scripts
-
-:prepare-policy-error:
-print "Failed to prepare member cluster policy for publishing on blockchain"
-goto terminate-scripts
-
-:declare-policy-error:
-print "Failed to declare cluster policy on blockchain"
-goto terminate-scripts
-
-:policy-error:
-print "Failed to publish policy for an unknown reason"
-goto terminate-scripts
-
-
 :msg-error:
 echo "Failed to deploy MQTT process"
 goto end-script

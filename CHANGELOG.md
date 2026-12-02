@@ -5,11 +5,44 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 2e24415 -->
+<!-- last-processed: 9ea0519 -->
 
 <!-- Developers: add bullets below as changes land in your branch -->
 
 ---
+## 2.1.2611 (November 2026 · 9ea0519 · 2026-11-27)
+
+### ✨ New Features
+- **Barbara support**: deployment supports the new Barbara params, with a working Barbara example
+- **DNS support**: nodes can be deployed using DNS names
+- **`FORCE_DISABLE_ALL`**: when set, disables everything beyond the configs required for the specified node type
+- **Automated MCP**: MCP is set up automatically so the connection is made from the Claude side. MCP now runs on the system query node by default; configure it manually for other uses
+- **Unified license and status script**: license key handling and node status validation moved out of the policy into one script
+- **Blockchain seed for non-master nodes**, and removed where it isn't needed
+- **`monitoring_scheduler_env_params`**: new param for variables that repeat across monitoring schedules
+- **Sample data**: weather station sample scripts (Customers and Data generator), wind turbine 2 test data, and basic random data with a hard-coded value for scale testing
+
+### 🔄 Changes
+- Customer scripts use `auto_uns = true` instead of `dynamic = true`
+- Node name and cluster name logic reworked
+- When `!create_policy == true`, the manual blockchain sync is skipped
+- When `!tcp_bind == false` and `!policy_tcp_bind == false`, the external IP is checked as well
+- Ledger connection logic is enforced
+- Config publisher is commented out
+
+### 🐛 Bug Fixes
+- Node monitoring: `query` was parsed as a command, so it is now defined as a variable
+- Fixed handling of overlay vs. no overlay
+- Fixed missing params, a path issue, and order of operations in node deployment
+- Fixed an `if` that should have been `else if` in the data generator, and missing weather data
+- Monitoring prints a warning instead of an error where the issue isn't fatal
+
+### ⚙️ Infrastructure & DevOps
+- Version bumped to 2.1.2611
+- Version control and changelog updates
+
+---
+
 ## 2.1.2610 (October 2026 · 2e24415 · 2026-10-30)
 
 ### ✨ New Features
