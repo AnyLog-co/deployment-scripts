@@ -39,8 +39,8 @@ max_nodes    = from !is_blockchain_license bring [*][max_nodes]
 
 if not !key_num then goto missing-license-key
 
-if !max_nodes.int then license_info = {"company":!company,"expiration":!expiration,"type":!license_type,"max_nodes":!max_nodes.int}
-else license_info = {"company":!company,"expiration":!expiration,"type":!license_type}
+if !max_nodes.int then license_info = {"company": !company, "expiration": !expiration, "type": !license_type, "max_nodes": !max_nodes.int}
+else license_info = {"company": !company, "expiration": !expiration, "type": !license_type}
 
 serialized_json_info  = json !license_info
 activation_key = !key_num + !serialized_json_info
