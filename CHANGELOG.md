@@ -5,7 +5,16 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 3fecb5f -->
+<!-- last-processed: 867a8f5 -->
+
+<!-- os-dev: 867a8f5 (2026-12-02) -->
+
+* **Ori Shadmon** (2026-12-02)
+  * CI/CD: Add 'main' branch to version update workflow
+  * Data generator: improved error message for non-cluster -> table/mapping policies
+  * Node deployment / Policies: + spaces; rm spaces; w/ + w/o max nodes; simplified license logic for better support
+  * Southbound / Monitoring: improved error message for non-cluster -> table/mapping policies
+  * gRPC: improved error message for non-cluster -> table/mapping policies
 
 <!-- os-dev: 3fecb5f (2026-12-01) -->
 
