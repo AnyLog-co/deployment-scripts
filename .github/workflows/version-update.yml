@@ -3,6 +3,7 @@ name: Version Update
 on:
   push:
     branches:
+      - main
       - os-dev
       - pre-develop
       - ms-dev
