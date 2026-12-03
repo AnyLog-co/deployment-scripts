@@ -544,7 +544,8 @@ set compress_sql = true
 set move_json = true
 set write_immediate = true
 operator_threads = 3
-query_pool = 6
+query_pool = 3
+if !node_type == query or (!system_query == true and $ENABLE_REMOTE_GUI == true) then query_pool = 6
 archive_delete=30
 operator_helpers = 0
 

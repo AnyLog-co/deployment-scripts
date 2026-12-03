@@ -20,7 +20,6 @@ if !system_query_db == sqlite then connect dbms system_query where type=sqlite a
     unlog = !memory>
 
 :define-query-policy:
-
 # if we are looking at a node that's not query, but does fit a certain set of criteria, then define a query policy
 # for monitoring purposes
 # :criteria:
@@ -39,6 +38,9 @@ do set node_type = !tmp_node_type
 do set config_id = !tmp_config_id
 do echo "Warning: This node is not a query node but meets the criteria for monitoring. A query policy has been defined because `system_query` is enabled, `ENABLE_REMOTE_GUI == true`, `node_type != query`, and the node is not hidden."
 
+:query-pool:
+on error call query-pool-err
+set query pool !query_pool
 
 :end-script:
 end script
@@ -51,3 +53,8 @@ goto end-script
 :connect-mcp-err:
 echo "Error: failed to configure MCP connection"
 return
+
+:query-pool-err:
+echo "Error: failed to update query pool size"
+goto end-script
+
