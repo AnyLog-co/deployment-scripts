@@ -216,6 +216,10 @@ env_ledger_port = python !env_ledger.split(":")[1]
 if !is_docker == true and (!env_ledger_ip == 127.0.0.1 or !env_ledger_ip == localhost) then env_ledger_ip = host.docker.internal
 # k8s: 127.0.0.1 is the pod itself -> require a Service name instead of rewriting
 
+# allow user to replace `host.docker.internal` with the local IP of the machine
+if $USE_PHYSICAL_IP and !env_ledger_ip == host.docker.internal and !overlay_ip then env_ledger_ip = !overlay_ip
+else if $USE_PHYSICAL_IP and !env_ledger_ip == host.docker.internal then env_ledger_ip = !ip
+
 ledger_conn = !env_ledger_ip + ":" + !env_ledger_port
 
 :authentication:
@@ -529,6 +533,7 @@ if $OPCUA_FREQUENCY then opcua_frequency = $OPCUA_FREQUENCY
 
 :other-settings:
 set deploy_local_script = false
+set deploy_external_script = false
 set create_table = true
 set update_tsd_info = true
 set archive = true
@@ -539,7 +544,8 @@ set compress_sql = true
 set move_json = true
 set write_immediate = true
 operator_threads = 3
-query_pool = 6
+query_pool = 3
+if !node_type == query or (!system_query == true and $ENABLE_REMOTE_GUI == true) then query_pool = 6
 archive_delete=30
 operator_helpers = 0
 
@@ -548,8 +554,8 @@ table_file_location = file_name[1]
 threshold_time = 60 seconds
 threshold_volume = 10KB
 
-if $DEPLOY_LOCAL_SCRIPT == true then set deploy_local_script=true
-
+if $DEPLOY_LOCAL_SCRIPT == true     then set deploy_local_script=true
+if $DEPLOY_EXTERNAL_SCRIPT == true  then set deploy_external_script=true
 
 if $COMPRESS_FILE == false then set compress_file=false
 if $WRITE_IMMEDIATE == false then set write_immediate=false
