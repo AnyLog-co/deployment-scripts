@@ -51,7 +51,33 @@ do call declare-policy-warning
 do goto end-script
 
 :prep-policy:
-create_stmt = "CREATE TABLE IF NOT EXISTS node_insight( row_id SERIAL PRIMARY KEY, insert_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, tsd_name CHAR(3), tsd_id INT, node_name varchar, status varchar, operational_time TEXT, processing_time TEXT, elapsed_time TEXT, new_rows INT, total_rows INT, new_errors INT, total_errors INT, avg_rows_sec FLOAT, timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP, node_type char(9), free_space_percent FLOAT, cpu_percent FLOAT, packets_recv INT, packets_sent INT, network_error INT ); CREATE INDEX node_insight_timestamp_index ON node_insight(timestamp); CREATE INDEX node_insight_tsd_index ON node_insight(tsd_name, tsd_id); CREATE INDEX node_insight_insert_timestamp_index ON node_insight(insert_timestamp); CREATE INDEX node_insight_node_name_index ON node_insight(node_name);"
+<create_stmt = "CREATE TABLE IF NOT EXISTS node_insight(
+    row_id SERIAL PRIMARY KEY,
+    insert_timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tsd_name CHAR(3),
+    tsd_id INT,
+    node_name varchar,
+    status varchar,
+    operational_time INTERVAL,
+    processing_time INTERVAL,
+    elapsed_time INTERVAL,
+    new_rows INT,
+    total_rows INT,
+    new_errors INT,
+    total_errors INT,
+    avg_rows_sec FLOAT,
+    timestamp TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    node_type char(9),
+    free_space_percent FLOAT,
+    cpu_percent FLOAT,
+    packets_recv INT,
+    packets_sent INT,
+    network_error INT
+);
+CREATE INDEX node_insight_timestamp_index ON node_insight(timestamp);
+CREATE INDEX node_insight_tsd_index ON node_insight(tsd_name, tsd_id);
+CREATE INDEX node_insight_insert_timestamp_index ON node_insight(insert_timestamp);
+CREATE INDEX node_insight_node_name_index ON node_insight(node_name);">
 
 <new_policy = {
     "table": {

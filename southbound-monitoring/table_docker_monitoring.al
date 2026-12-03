@@ -50,7 +50,32 @@ do call declare-policy-warning
 do goto end-script
 
 :prep-policy:
-create_stmt = "CREATE TABLE IF NOT EXISTS docker_insight( row_id SERIAL PRIMARY KEY, insert_timestamp TIMESTAMP NOT NULL, tsd_name CHAR(3), tsd_id INT, hostname VARCHAR, container VARCHAR, created TIMESTAMP, timestamp TIMESTAMP NOT NULL, uptime TEXT, memory_usage_bytes BIGINT, disk_read_bytes BIGINT, disk_write_bytes BIGINT, network_rx_packets INT, network_tx_packets INT, user_id INT, process_id INT, parent_process_id INT, cpu_usage FLOAT, start_time CHAR(5), terminal CHAR(5), cpu_time TEXT, command VARCHAR ); CREATE INDEX docker_insight_timestamp_index ON docker_insight(timestamp); CREATE INDEX docker_insight_tsd_index ON docker_insight(tsd_name, tsd_id); CREATE INDEX docker_insight_insert_timestamp_index ON docker_insight(insert_timestamp); CREATE INDEX docker_insight_hostname_index ON docker_insight(hostname);"
+<create_stmt = "CREATE TABLE IF NOT EXISTS docker_insight(
+    row_id SERIAL PRIMARY KEY,
+    insert_timestamp TIMESTAMP NOT NULL,
+    tsd_name CHAR(3), tsd_id INT,
+    hostname VARCHAR, container VARCHAR,
+    created TIMESTAMP,
+    timestamp TIMESTAMP NOT NULL,
+    uptime INTERVAL,
+    memory_usage_bytes BIGINT,
+    disk_read_bytes BIGINT,
+    disk_write_bytes BIGINT,
+    network_rx_packets INT,
+    network_tx_packets INT,
+    user_id INT,
+    process_id INT,
+    parent_process_id INT,
+    cpu_usage FLOAT,
+    start_time CHAR(5),
+    terminal CHAR(5),
+    cpu_time INTERVAL,
+    command VARCHAR
+);
+CREATE INDEX docker_insight_timestamp_index ON docker_insight(timestamp);
+CREATE INDEX docker_insight_tsd_index ON docker_insight(tsd_name, tsd_id);
+CREATE INDEX docker_insight_insert_timestamp_index ON docker_insight(insert_timestamp);
+CREATE INDEX docker_insight_hostname_index ON docker_insight(hostname);">
 
 <new_policy = {
     "table": {
