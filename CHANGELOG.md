@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: e373dfe -->
+<!-- last-processed: 3729c71 -->
+
+<!-- os-dev: 3729c71 (2026-12-03) -->
+
+* **Ori Shadmon** (2026-12-03)
+  * Node deployment / Policies: monitoring init for bkup operators
+  * Southbound / Monitoring: monitoring init for bkup operators; updated create table to support INTERVAL instead of TIME
 
 <!-- os-dev: e373dfe (2026-12-03) -->
 
