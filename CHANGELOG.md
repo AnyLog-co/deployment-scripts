@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 867a8f5 -->
+<!-- last-processed: e373dfe -->
+
+<!-- os-dev: e373dfe (2026-12-03) -->
+
+* **Ori Shadmon** (2026-12-03)
+  * Node deployment: support for query pool config
+  * Node deployment / Database: support for query pool config
 
 <!-- os-dev: 867a8f5 (2026-12-02) -->
 
