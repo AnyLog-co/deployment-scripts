@@ -31,7 +31,7 @@ on error goto msg-client-error
     master_node = !ledger_conn and log=false and
     topic=(
         name=!msg_topic and
-        dbms = !msg_dbms and
+        dbms = !default_dbms and
         auto_uns = true
     )>
 
