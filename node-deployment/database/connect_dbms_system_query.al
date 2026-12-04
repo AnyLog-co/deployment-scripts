@@ -38,9 +38,9 @@ do set node_type = !tmp_node_type
 do set config_id = !tmp_config_id
 do echo "Warning: This node is not a query node but meets the criteria for monitoring. A query policy has been defined because `system_query` is enabled, `ENABLE_REMOTE_GUI == true`, `node_type != query`, and the node is not hidden."
 
-:query-pool:
-on error call query-pool-err
-set query pool !query_pool
+# :query-pool:
+# on error call query-pool-err
+# set query pool !query_pool
 
 :end-script:
 end script

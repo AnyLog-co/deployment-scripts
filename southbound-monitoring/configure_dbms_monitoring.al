@@ -17,7 +17,16 @@ connect_db = ""
 if !is_main == false then connect_db = blockchain get cluster where name= !cluster_name  and table[dbms] = monitoring
 if !is_main == false and not !connect_db then goto end-script
 
-:set-params;
+if !is_main == true then goto set-params
+connect_db = ""
+
+:secondary-node:
+# secondary node monitoring database automatically gets connected only when / if there's already an assosicated cluster
+# with monitoring related data.
+if !is_main == false then connect_db = blockchain get cluster where name= !cluster_name  and table[dbms] = monitoring
+if !is_main == false and not !connect_db then goto end-script
+
+:set-params:
 if !monitoring_db_configured == true then goto end-script
 
 :connect-dbms:
