@@ -19,7 +19,7 @@ connect_db = ""
 if !is_main == false then connect_db = blockchain get cluster where name= !cluster_name  and table[dbms] = monitoring
 if !is_main == false and not !connect_db then goto end-script
 
-:set-params;
+:set-params:
 if !monitoring_db_configured == true then goto end-script
 
 :connect-dbms:
