@@ -30,15 +30,13 @@ else if !cluster_name then is_cluster = blockchain get cluster where name=!clust
 if !is_cluster then cluster_id = from !is_cluster bring [*][id]
 
 :check-primary:
+if !is_main then goto check-id
 if !cluster_id then operator_count = blockchain get operator where cluster = !cluster_id
+if not !operator_count then is_main = true
+else is_main = false
 
-if $IS_MAIN and $IS_MAIN == true then set is_main = true
-else if $IS_MAIN and $IS_MAIN == false then set is_main = false
-# operator count wil always be "" or numeric, it will not be 0 (at this time - 2026-10-07)
-else if !operator_count then set is_main = false
-
+:check-id:
 if !cluster_id then goto end-script
-
 
 :prep-policy:
 on error ignore
