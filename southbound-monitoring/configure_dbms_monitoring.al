@@ -9,6 +9,8 @@
 on error ignore
 :set-debug:
 if !enable_debug == true then set debug on
+
+if !is_main == true then goto set-params
 connect_db = ""
 
 :secondary-node:
