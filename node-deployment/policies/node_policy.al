@@ -116,7 +116,7 @@ goto check-policy
 
 
 :end-script:
-if !node_type == operator then is_main from !new_policy [*][main]
+if !node_type == operator then is_main = from !new_policy [*][main]
 if !is_relay == true then set node_type = master
 end script
 
