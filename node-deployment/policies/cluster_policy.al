@@ -29,14 +29,6 @@ else if !cluster_name then is_cluster = blockchain get cluster where name=!clust
 
 if !is_cluster then cluster_id = from !is_cluster bring [*][id]
 
-:check-primary:
-set debug on
-if !is_main then goto check-id
-if !cluster_id then is_operator = blockchain get operator where cluster = !cluster_id
-if not !operator_count then is_main = true
-else is_main = from !is_operator bring [*][main]
-set debug off
-
 :check-id:
 if !cluster_id then goto end-script
 
