@@ -8,6 +8,7 @@ layout: page
 <!-- last-processed: 9ea0519 -->
 
 <!-- Developers: add bullets below as changes land in your branch -->
+- Nodes that sync from a master now wait for the first ledger copy before looking up policies, so a node started next to its master no longer stops early step unlicensed and unregistered
 
 ---
 ## 2.1.2611 (November 2026 · 9ea0519 · 2026-11-27)

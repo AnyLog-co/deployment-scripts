@@ -61,6 +61,8 @@ else if !blockchain_source == master then
     time=!blockchain_sync and
     dest=!blockchain_destination and
     connection=!ledger_conn>
+# Wait for the first ledger copy from the master if this node syncs from a master and is not a master itself
+if !blockchain_source == master and !master_configs != true then process !local_scripts/node-deployment/blockchain_check.al
 
 goto end-script
 
