@@ -5,7 +5,17 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 3729c71 -->
+<!-- last-processed: c5eedff -->
+
+<!-- os-dev: c5eedff (2026-12-06) -->
+
+* **Ori Shadmon** (2026-11-27 – 2026-12-06)
+  * Data generator: mqtt db; Automation parts; quotation; missing master_node = !ledger_conn and; auto uns; data generators MQTT support
+  * Data generator / Mapping: group by rig_id; group_by_attributes: [turbine_id]; data generators MQTT support
+  * Node deployment: run blockchain sync; merge from os-dev
+  * Node deployment / Database: issue with query; merge from os-dev
+  * Node deployment / Policies: revert; main operator node; issue with is_main; monitoring init for bkup operators; merge from os-dev
+  * Southbound / Monitoring: monitoring init for bkup operators; merge from os-dev
 
 <!-- os-dev: 3729c71 (2026-12-03) -->
 
