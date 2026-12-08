@@ -10,17 +10,18 @@ on error ignore
 :set-debug:
 if !enable_debug == true then set debug on
 
-row_count = 0
+set response  = ""
+set row_count = ""
 
 if !blockchain_source != master then goto missing-logic
 
 :check-ledger:
 on error goto check-ledger-err
-if !blockchain_source == master then
-do results = run client (!ledger_conn) sql blockchain format=json and stat=false "SELECT COUNT(*) AS row_count FROM ledger"
-do row_count = from !response bring [Query][0][row_count]
+if !blockchain_source == master then response = run client (!ledger_conn) sql blockchain format=json and stat=false "SELECT COUNT(*) AS row_count FROM ledger"
+if !response then row_count = from !response bring [Query][0][row_count]
 
-if !row_count == 0 then goto end-script
+
+if !row_count.int == 0 then goto end-script
 
 :blockchain-sync:
 on error goto blockchain-sync-err
@@ -29,6 +30,7 @@ blockchain reload metadata
 
 
 :end-script:
+if !enable_debug == true then set debug off
 end script
 
 :missing-logic:
