@@ -11,6 +11,13 @@
 #       'ledger' : 'global'
 # }}
 # ---- Sample Policy ---
+#
+# Flow:
+#   - cluster_id given   -> look it up by ID (waits once for blockchain sync)
+#   - cluster_name given -> look it up by company + name; create + publish it if missing
+#   - neither given      -> error
+#
+# Output: cluster_id / cluster_name. Main-operator selection (is_main) lives in define_main_operator.al
 #-----------------------------------------------------------------------------------------------------------------------
 # process !local_scripts/node-deployment/policies/cluster_policy.al
 
@@ -20,40 +27,51 @@ if !enable_debug == true then set debug on
 
 if !node_type != operator then goto end-script
 
-set create_policy = false
+create_policy = false
+policy_check_err3 = false
+waited_for_cluster = false
+tmp_cluster_name = ""
 
 :check-policy:
+if !cluster_id then goto check-by-id
+if not !cluster_name then goto missing-params-error
 
-if !cluster_id then goto check-primary
-else if !cluster_name then is_cluster = blockchain get cluster where name=!cluster_name and company=!company_name bring.first
-
-if !is_cluster then cluster_id = from !is_cluster bring [*][id]
-
-:check-primary:
-if !cluster_id then operator_count = blockchain get operator where cluster = !cluster_id
-
-if $IS_MAIN and $IS_MAIN == true then set is_main = true
-else if $IS_MAIN and $IS_MAIN == false then set is_main = false
-# operator count wil always be "" or numeric, it will not be 0 (at this time - 2026-10-07)
-else if !operator_count then set is_main = false
-
+# look up cluster by company + name
+cluster_id = blockchain get cluster where company = !company_name and name = !cluster_name bring.first [*][id]
 if !cluster_id then goto end-script
 
+# cluster not found - decide whether to create it or fail
+if !policy_check_err3 == true then goto declare-policy-error
+if !create_policy == true then goto create-error
+goto prep-policy
+
+:check-by-id:
+# look up cluster by user-provided ID
+tmp_cluster_name = blockchain get cluster where id = !cluster_id bring.first [*][name]
+if !tmp_cluster_name then
+do cluster_name = !tmp_cluster_name
+do goto end-script
+
+:wait-for-cluster:
+# wait once for the policy to sync, then give up (previously this could loop forever on a bad ID)
+if !waited_for_cluster == true then goto declare-policy-error
+waited_for_cluster = true
+blockchain wait where id = !cluster_id
+goto check-by-id
 
 :prep-policy:
-on error ignore
 new_policy = create policy cluster with defaults where company=!company_name and name=!cluster_name
 
 :publish-policy:
-
-set is_node_policy = true
 process !local_scripts/node-deployment/policies/publish_policy.al
+
 if !error_code == 1 then goto sign-policy-error
 if !error_code == 2 then goto prepare-policy-error
-if !error_code == 3 then goto declare-policy-error
-set create_policy = true
-set is_node_policy = false
+if !error_code == 3 then policy_check_err3 = true
+if !error_code and !error_code != 0 and !error_code != 3 then goto policy-error
 
+# re-check: next pass either finds the cluster or hits declare-policy-error / create-error (no republish loop)
+set create_policy = true
 goto check-policy
 
 :end-script:
@@ -61,6 +79,14 @@ end script
 
 :terminate-scripts:
 exit scripts
+
+:missing-params-error:
+print "Failed to deploy cluster policy - neither cluster_name nor cluster_id is set"
+goto terminate-scripts
+
+:create-error:
+print "Failed to locate cluster policy after publishing it"
+goto terminate-scripts
 
 :sign-policy-error:
 print "Failed to sign cluster policy"

@@ -72,23 +72,15 @@ set policy new_policy [!node_type][port] = !anylog_server_port.int
 set policy new_policy [!node_type][rest_port] = !anylog_rest_port.int
 if !anylog_broker_port then set policy new_policy [!node_type][broker_port] = !anylog_broker_port.int
 
-:cluster-info:
+:operator-info:
 if !node_type != operator then goto set-location
 if !node_type == operator and not !cluster_id then goto operator-cluster-error
 
 set policy new_policy [!node_type][cluster] = !cluster_id
-if !member then set policy new_policy [!node_type][member] = !member.int
+if !member  then set policy new_policy [!node_type][member] = !member.int
 
-
-if not !is_main then is_primary = blockchain get operator where cluster = !cluster_id
-if not !is_main and !is_primary then
-do set is_main = false
-do node_name = !node_name + "-bkup"
-do set policy new_policy [!node_type][name] = !node_name
-do set node name !node_name
-else if not !is_main and not !is_primary then set is_main = true
-set policy new_policy [!node_type][main] = !is_main.bool
-
+if not $IS_MAIN then process !local_scripts/node-deployment/policies/define_main_operator.al
+if !is_main then set policy new_policy [!node_type][main] = !is_main.bool
 
 :set-location:
 

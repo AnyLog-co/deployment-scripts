@@ -341,6 +341,9 @@ is_main = ""
 
 if $MEMBER and $MEMBER.int then member = $MEMBER
 
+if $IS_MAIN == true       then is_main = true
+else if $IS_MAIN == false then is_main = false
+
 if $DISABLE_PARTITIONS == true then set disable_partitions = true
 if $TABLE_NAME then table_name=$TABLE_NAME
 if $PARTITION_COLUMN then set partition_column = $PARTITION_COLUMN
