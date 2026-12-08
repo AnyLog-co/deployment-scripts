@@ -1,14 +1,7 @@
 #----------------------------------------------------------------------------------------------------------------------#
-# Wait until the first ledger copy from the master is merged into the local ledger
-#   --> called by connect_blockchain.al right after "run blockchain sync", on nodes that sync from a master
-#       (not on master / master-operator / master-publisher, which hold the ledger themselves)
-#   --> the signal is the policy count: a new node holds only its own config policy (published by config_policy.al),
-#       a node with a ledger copy holds more. This works with any ledger node, including master-operator and
-#       master-publisher, which publish no master policy
-#   --> restart: the copy on the volume is already loaded, so the script returns at once
-#   --> new node: "wait for sync" returns at the first merge (typically ~5 seconds) and doesn't force an extra sync
-#       ("blockchain wait" forces one when its first check misses)
-#   --> on timeout, startup continues (policy lookups may then miss)
+# Run `blockchain sync` if row_count >= 1 - meaning blockchain (database) is not empty.
+# Otherwise, assume first node and start from scratch. This will overcome the potential issue of falsely checking the
+# a pre-existing blockchain file.
 #----------------------------------------------------------------------------------------------------------------------#
 # process !local_scripts/node-deployment/blockchain_check_new.al
 

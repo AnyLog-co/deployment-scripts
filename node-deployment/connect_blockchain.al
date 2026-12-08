@@ -61,6 +61,7 @@ else if !blockchain_source == master then
     time=!blockchain_sync and
     dest=!blockchain_destination and
     connection=!ledger_conn>
+do process !local_scripts/node-deployment/blockchain_check_new.al
 
 goto end-script
 
