@@ -5,9 +5,9 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: c5eedff -->
+<!-- last-processed: ea1d984 -->
 
-<!-- os-dev: c5eedff (2026-12-06) -->
+<!-- os-dev: ea1d984 (2026-12-07) -->
 
 * **Ori Shadmon** (2026-11-27 – 2026-12-06)
   * Data generator: mqtt db; Automation parts; quotation; missing master_node = !ledger_conn and; auto uns; data generators MQTT support
