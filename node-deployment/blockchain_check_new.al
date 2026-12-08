@@ -22,7 +22,7 @@ row_count = 0
 if !blockchain_source != master then goto missing-logic
 
 :check-ledger:
-on error goto check-ledger
+on error goto check-ledger-err
 if !blockchain_source == master then
 do results = run client (!ledger_conn) sql blockchain format=json and stat=false "SELECT COUNT(*) AS row_count FROM ledger"
 do row_count = from !response bring [Query][0][row_count]
@@ -42,7 +42,7 @@ end script
 echo "Unsupported check logic for non-master source"
 goto end-script
 
-:check-ledger:
+:check-ledger-err:
 echo "Failed to check row count from ledger "
 goto end-script
 
