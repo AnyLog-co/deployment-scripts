@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 65ab5ec -->
+<!-- last-processed: 84cf894 -->
+
+<!-- os-dev: 84cf894 (2026-12-08) -->
+
+* **Ori Shadmon** (2026-12-08)
+  * Node deployment / Policies: comment out is main logic unless hardcoded by user
 
 <!-- os-dev: 65ab5ec (2026-12-08) -->
 
