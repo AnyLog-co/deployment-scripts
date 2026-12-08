@@ -5,7 +5,14 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: ea1d984 -->
+<!-- last-processed: 65ab5ec -->
+
+<!-- os-dev: 65ab5ec (2026-12-08) -->
+
+* **Ori Shadmon** (2026-12-08)
+  * General: reworked error 3 - will not terminate for orchestration tool / will use blockchian wait for cluster ID
+  * Node deployment: reworked error 3 - will not terminate for orchestration tool / will use blockchian wait for cluster ID; merge from origin/sync-fix (not called yet)
+  * Node deployment / Policies: reworked error 3 - will not terminate for orchestration tool / will use blockchian wait for cluster ID
 
 <!-- os-dev: ea1d984 (2026-12-07) -->
 
