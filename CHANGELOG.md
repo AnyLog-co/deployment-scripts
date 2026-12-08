@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 5e02394 -->
+<!-- last-processed: 9374a95 -->
+
+<!-- os-dev: 9374a95 (2026-12-08) -->
+
+* **Ori Shadmon** (2026-12-08)
+  * Node deployment: new blockchain check logic
 
 <!-- os-dev: 5e02394 (2026-12-08) -->
 
