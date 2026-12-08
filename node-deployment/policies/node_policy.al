@@ -38,7 +38,6 @@ if !is_relay == true then set node_type = relay
 process !local_scripts/node-deployment/policies/validate_node_policy.al
 
 if !node_type == operator then is_primary = blockchain get operator where cluster=!cluster_id bring.count
-if !is_primary then set is_main = false
 
 if not !is_policy and !create_policy == false then goto create-policy
 if not !is_policy and !create_policy == true then goto config-policy-error
@@ -79,7 +78,7 @@ if !node_type == operator and not !cluster_id then goto operator-cluster-error
 set policy new_policy [!node_type][cluster] = !cluster_id
 if !member  then set policy new_policy [!node_type][member] = !member.int
 
-if not $IS_MAIN then process !local_scripts/node-deployment/policies/define_main_operator.al
+# if not $IS_MAIN then process !local_scripts/node-deployment/policies/define_main_operator.al
 if !is_main then set policy new_policy [!node_type][main] = !is_main.bool
 
 :set-location:
@@ -108,7 +107,6 @@ goto check-policy
 
 
 :end-script:
-if !node_type == operator then is_main = from !new_policy [*][main]
 if !is_relay == true then set node_type = master
 end script
 
