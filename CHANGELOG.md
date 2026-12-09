@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 2eb498a -->
+<!-- last-processed: 6eac5d3 -->
+
+<!-- os-dev: 6eac5d3 (2026-12-08) -->
+
+* **Ori Shadmon** (2026-12-08)
+  * Node deployment: blockchain sync logic - first time
 
 <!-- os-dev: 2eb498a (2026-12-08) -->
 
