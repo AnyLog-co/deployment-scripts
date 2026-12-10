@@ -24,7 +24,7 @@ process !local_scripts/node-deployment/policies/license_policy.al
 if !node_type != operator and !node_type != publisher then goto check-processes
 
 
-if $FORCE_DISABLE_ALL != true and !enable_mqtt == true then get msg client
+if $FORCE_DISABLE_ALL != true and (!enable_mqtt == true or !deploy_mqtt_clients == true) then get msg client
 if $FORCE_DISABLE_ALL != true and !docker_monitoring == true then get scheduled pull
 if $FORCE_DISABLE_ALL != true and !syslog_monitoring == true then get msg rules
 
