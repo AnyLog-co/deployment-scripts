@@ -31,14 +31,14 @@ else connect dbms !db_name where type=!monitoring_db
 :data-partitioning:
 on error goto partitioning-error
 are_partitions = get partitions where format=json
-if !are_partitions contains !db_name then goto define tables
+if !are_partitions contains !db_name then goto define-tables
 partition monitoring * using insert_timestamp by 12 hours
 <schedule time=12 hours and name="Monitoring - Drop Partitions"
     task drop partition where dbms=monitoring and table="*" and keep=3>
 
 # schedule name=remove_archive and time=1 day and task delete archive where days = 3
 
-:define tables:
+:define-tables:
 on error ignore
 set db_name = ""
 set monitoring_db_configured = true
