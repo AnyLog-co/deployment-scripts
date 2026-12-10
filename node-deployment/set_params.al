@@ -537,6 +537,7 @@ if $OPCUA_FREQUENCY then opcua_frequency = $OPCUA_FREQUENCY
 :other-settings:
 set deploy_local_script = false
 set deploy_external_script = false
+set deploy_mqtt_clients = false
 set create_table = true
 set update_tsd_info = true
 set archive = true
@@ -559,6 +560,8 @@ threshold_volume = 10KB
 
 if $DEPLOY_LOCAL_SCRIPT == true     then set deploy_local_script=true
 if $DEPLOY_EXTERNAL_SCRIPT == true  then set deploy_external_script=true
+# set by anylog-init (mqtt_clients.py) when the config files list MQTT_CLIENTS
+if $DEPLOY_MQTT_CLIENTS == true     then set deploy_mqtt_clients=true
 
 if $COMPRESS_FILE == false then set compress_file=false
 if $WRITE_IMMEDIATE == false then set write_immediate=false

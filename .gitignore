@@ -2,4 +2,6 @@
 venv/
 .idea/
 __pycache__/
+# generated on every start by anylog-init (mqtt_clients.py)
+node-deployment/mqtt_clients.al
 *.py

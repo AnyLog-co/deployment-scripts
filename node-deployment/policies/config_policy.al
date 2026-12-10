@@ -125,6 +125,7 @@ if !node_type == publisher then
     "if $FORCE_DISABLE_ALL != true and  !enable_mqtt == true then process !local_scripts/data-generator/data_generator.al",
     "if $FORCE_DISABLE_ALL != true and !enable_video_streaming == true then process !local_scripts/southbound-video-streaming/video_ai.al",
     "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_mqtt_clients == true then process !local_scripts/node-deployment/mqtt_clients.al",
     "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 do goto publish-policy
@@ -152,6 +153,7 @@ do goto publish-policy
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_syslog_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",
     "if $FORCE_DISABLE_ALL != true and !deploy_local_script == true    then process !local_scripts/node-deployment/local_script.al",
+    "if $FORCE_DISABLE_ALL != true and !deploy_mqtt_clients == true then process !local_scripts/node-deployment/mqtt_clients.al",
     "if $FORCE_DISABLE_ALL != true and !deploy_external_script == true then process !local_scripts/node-deployment/external_services.al"
 ]>
 
