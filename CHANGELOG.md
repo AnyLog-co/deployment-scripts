@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 367b271 -->
+<!-- last-processed: c81e2ab -->
+
+<!-- os-dev: c81e2ab (2026-12-10) -->
+
+* **Justin Boyd** (2026-12-09)
+  * Node deployment: feat: add support for MQTT clients deployment configuration
+  * Node deployment / Policies: feat: add support for MQTT clients deployment configuration
 
 <!-- os-dev: 367b271 (2026-12-08) -->
 
