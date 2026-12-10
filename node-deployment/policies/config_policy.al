@@ -147,7 +147,7 @@ do goto publish-policy
     "if $FORCE_DISABLE_ALL != true and !enable_aggregations == true then process !local_scripts/sample-scripts/aggregation.al",
     "if $FORCE_DISABLE_ALL != true and !enable_mqtt == true then process !local_scripts/data-generator/data_generator.al",
     "if $FORCE_DISABLE_ALL != true and !enable_video_streaming == true then process !local_scripts/southbound-video-streaming/video_ai.al",
-    "if !is_main           == false then process !local_scripts/southbound-monitoring/configure_dbms_monitoring.al",
+    "if !node_type == operator and $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/configure_dbms_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_node_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_syslog_monitoring.al",
     "if $FORCE_DISABLE_ALL != true then process !local_scripts/southbound-monitoring/schedule_docker_monitoring.al",

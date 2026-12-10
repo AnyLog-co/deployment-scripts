@@ -12,7 +12,7 @@ if !enable_debug == true then set debug on
 connect_db = ""
 
 :secondary-node:
-# secondary node monitoring database automatically gets connected only when / if there's already an assosicated cluster
+# secondary node monitoring database automatically gets connected only when / if there's already an associated cluster
 # with monitoring related data.
 if !is_main == false then connect_db = blockchain get cluster where name= !cluster_name  and table[dbms] = monitoring
 if !is_main == false and not !connect_db then goto end-script
