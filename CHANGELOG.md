@@ -5,7 +5,18 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 6eac5d3 -->
+<!-- last-processed: 407eb3f -->
+
+<!-- os-dev: 407eb3f (2026-12-10) -->
+
+* **Ori Shadmon** (2026-12-09)
+  * General: monitoring README
+  * Node deployment: update config processing - tbc
+  * Node deployment / Policies: update config processing - tbc
+  * Southbound / Monitoring: update config processing - tbc
+* **Justin Boyd** (2026-12-09)
+  * Node deployment: feat: add support for MQTT clients deployment configuration
+  * Node deployment / Policies: feat: add support for MQTT clients deployment configuration
 
 <!-- os-dev: 6eac5d3 (2026-12-08) -->
 
