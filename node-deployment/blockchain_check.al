@@ -23,8 +23,6 @@ if !policy_count.int > 1 then goto end-script
 
 :wait-for-ledger:
 # The first sync request goes out when the sync starts; 75 seconds also covers one retry at a 60-second sync interval
-sync_wait = python !blockchain_sync.split(" ")[0]
-total_wait = python !sync_wait.int + 5
 wait 75 for sync
 
 # The merge counter goes up just before the merged ledger is loaded in memory: re-check once after a short pause
