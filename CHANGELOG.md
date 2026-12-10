@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: f8b920c -->
+<!-- last-processed: 3b3c8c9 -->
+
+<!-- os-dev: 3b3c8c9 (2026-12-10) -->
+
+* **Ori Shadmon** (2026-12-10)
+  * Southbound / Monitoring: improved monitoring
 
 <!-- os-dev: f8b920c (2026-12-10) -->
 
