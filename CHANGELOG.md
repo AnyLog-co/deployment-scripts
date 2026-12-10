@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 3b3c8c9 -->
+<!-- last-processed: ceba319 -->
+
+<!-- os-dev: ceba319 (2026-12-10) -->
+
+* **Justin Boyd** (2026-12-10)
+  * Node deployment: update blockchain_check.al and fix syntax error in configure_dbms_monitoring
+  * Southbound / Monitoring: update blockchain_check.al and fix syntax error in configure_dbms_monitoring
 
 <!-- os-dev: 3b3c8c9 (2026-12-10) -->
 
