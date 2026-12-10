@@ -5,7 +5,24 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 6eac5d3 -->
+<!-- last-processed: f8b920c -->
+
+<!-- os-dev: f8b920c (2026-12-10) -->
+
+* **Justin Boyd** (2026-12-07)
+  * Node deployment: refactor: improve blockchain sync handling in ledger checks; fix for blockchain sync
+  * Node deployment / Policies: refactor: improve blockchain sync handling in ledger checks
+
+<!-- os-dev: 407eb3f (2026-12-10) -->
+
+* **Ori Shadmon** (2026-12-09)
+  * General: monitoring README
+  * Node deployment: update config processing - tbc
+  * Node deployment / Policies: update config processing - tbc
+  * Southbound / Monitoring: update config processing - tbc
+* **Justin Boyd** (2026-12-09)
+  * Node deployment: feat: add support for MQTT clients deployment configuration
+  * Node deployment / Policies: feat: add support for MQTT clients deployment configuration
 
 <!-- os-dev: 6eac5d3 (2026-12-08) -->
 
@@ -94,6 +111,7 @@ layout: page
   * Test / Network: version control
 
 <!-- Developers: add bullets below as changes land in your branch -->
+- Nodes that sync from a master now wait for the first ledger copy before looking up policies, so a node started next to its master no longer stops early step unlicensed and unregistered
 
 ---
 ## 2.1.2611 (November 2026 · 9ea0519 · 2026-11-27)
