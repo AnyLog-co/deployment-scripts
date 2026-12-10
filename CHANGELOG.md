@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 407eb3f -->
+<!-- last-processed: f8b920c -->
+
+<!-- os-dev: f8b920c (2026-12-10) -->
+
+* **Justin Boyd** (2026-12-07)
+  * Node deployment: refactor: improve blockchain sync handling in ledger checks; fix for blockchain sync
+  * Node deployment / Policies: refactor: improve blockchain sync handling in ledger checks
 
 <!-- os-dev: 407eb3f (2026-12-10) -->
 
