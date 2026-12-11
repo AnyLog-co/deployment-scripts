@@ -10,3 +10,13 @@
 # Documentation: https://github.com/AnyLog-co/documentation
 #-----------------------------------------------------------------------------------------------------------------------
 # process !local_scripts/node-deployment/local_script.al
+<run msg client where
+    broker=pecanridge.proveit.services and port=8883 and tls=true and
+    user=i_cbkxsdkkds and password=Dib1WL7w4REiDJ7hUzF3xTrQ and
+    master_node=!ledger_conn and log=false and
+    topic=(
+        name="vf/PecanRidge/#" and
+        dbms=!default_dbms and
+        auto_uns=true and
+        table_name_as_topic=true
+    )>

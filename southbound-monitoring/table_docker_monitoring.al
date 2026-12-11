@@ -38,7 +38,7 @@ on error ignore
 :set-debug:
 if !enable_debug == true then set debug on
 
-set create_policy = false
+set create_table = false
 
 :check-policy:
 
@@ -93,7 +93,7 @@ process !local_scripts/node-deployment/policies/publish_policy.al
 if !error_code == 1 then goto sign-policy-error
 if !error_code == 2 then goto prepare-policy-error
 if !error_code == 3 then goto declare-policy-error
-set create_policy = true
+set create_table = true
 set is_node_policy = false
 
 wait 5
