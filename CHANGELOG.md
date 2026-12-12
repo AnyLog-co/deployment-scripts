@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 16210e6 -->
+<!-- last-processed: f0acba1 -->
+
+<!-- os-dev: f0acba1 (2026-12-12) -->
+
+* **Ori Shadmon** (2026-12-12)
+  * Node deployment: new default dbms params
 
 <!-- os-dev: 16210e6 (2026-12-12) -->
 
