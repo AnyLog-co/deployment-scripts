@@ -5,7 +5,15 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: ceba319 -->
+<!-- last-processed: d9937e6 -->
+
+<!-- os-dev: d9937e6 (2026-12-12) -->
+
+* **Ori Shadmon** (2026-12-11 – 2026-12-12)
+  * Node deployment: create_policy -> create_table + monitoring table for testing
+  * Node deployment / Policies: threads=!operator_threads -> threads=!operator_threads.int
+  * Southbound / Monitoring: create_policy -> create_table + monitoring table for testing
+  * Test: revert debug mode; create_policy -> create_table + monitoring table for testing
 
 <!-- os-dev: ceba319 (2026-12-10) -->
 
