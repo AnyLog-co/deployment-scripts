@@ -241,7 +241,7 @@ set system_query = false
 set memory = true
 
 if $DEFAULT_DBMS                    then     default_dbms = $DEFAULT_DBMS
-if DEFAULT_DBMS_AUTOCOMMIT == false then set default_db_autocommit = false
+if $DEFAULT_DBMS_AUTOCOMMIT == false then set default_db_autocommit = false
 if $DEFAULT_DB_MEMORY == true       then set default_db_memory = true
 
 if $DB_TYPE and $DB_TYPE != psql and $DB_TYPE != sqlite then goto invalid-sql-database
