@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: d9937e6 -->
+<!-- last-processed: 16210e6 -->
+
+<!-- os-dev: 16210e6 (2026-12-12) -->
+
+* **Ori Shadmon** (2026-12-12)
+  * Node deployment: new default dbms params
+  * Node deployment / Database: new default dbms params
 
 <!-- os-dev: d9937e6 (2026-12-12) -->
 
