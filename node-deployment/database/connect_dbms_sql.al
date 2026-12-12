@@ -27,7 +27,9 @@ on error goto connect-error
     user = !db_user and
     password = !db_passwd and
     ip = !db_ip and
-    port = !db_port>
+    port = !db_port and
+    autocommit = !default_db_autocommit and
+    unlog = !!default_db_memory>
 else connect dbms !db_name where type=!db_type
 
 

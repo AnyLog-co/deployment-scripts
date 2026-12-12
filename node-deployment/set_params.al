@@ -235,10 +235,14 @@ if $NODE_PASSWORD then node_password = $NODE_PASSWORD
 db_type = sqlite
 set autocommit = true
 default_dbms=!company_name.name
+set default_db_autocommit = true
+set default_db_memory = false
 set system_query = false
 set memory = true
 
-if $DEFAULT_DBMS then default_dbms = $DEFAULT_DBMS
+if $DEFAULT_DBMS                    then     default_dbms = $DEFAULT_DBMS
+if DEFAULT_DBMS_AUTOCOMMIT == false then set default_db_autocommit = false
+if $DEFAULT_DB_MEMORY == true       then set default_db_memory = true
 
 if $DB_TYPE and $DB_TYPE != psql and $DB_TYPE != sqlite then goto invalid-sql-database
 if $DB_TYPE then set db_type = $DB_TYPE
