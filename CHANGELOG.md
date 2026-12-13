@@ -5,7 +5,13 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: 4be9907 -->
+<!-- last-processed: bd82dc4 -->
+
+<!-- os-dev: bd82dc4 (2026-12-13) -->
+
+* **Ori Shadmon** (2026-12-13)
+  * Node deployment: opcua code
+  * Southbound / Industrial: opcua code
 
 <!-- os-dev: 4be9907 (2026-12-13) -->
 
