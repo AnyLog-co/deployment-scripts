@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: f0acba1 -->
+<!-- last-processed: 4be9907 -->
+
+<!-- os-dev: 4be9907 (2026-12-13) -->
+
+* **Ori Shadmon** (2026-12-12)
+  * Node deployment / Database: configs for unlog / autocommit
 
 <!-- os-dev: f0acba1 (2026-12-12) -->
 
