@@ -5,7 +5,12 @@ layout: page
 ---
 
 ## Unreleased
-<!-- last-processed: bd82dc4 -->
+<!-- last-processed: bc250d5 -->
+
+<!-- os-dev: bc250d5 (2026-12-13) -->
+
+* **Ori Shadmon** (2026-12-13)
+  * Node deployment: revert local script
 
 <!-- os-dev: bd82dc4 (2026-12-13) -->
 
