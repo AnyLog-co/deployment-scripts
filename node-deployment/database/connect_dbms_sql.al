@@ -22,14 +22,20 @@ do goto end-script
 
 :connect:
 on error goto connect-error
-<if !db_type == psql then connect dbms !db_name where
+<if !db_type == psql and !db_name == !default_dbms then connect dbms !db_name where
     type=!db_type and
     user = !db_user and
     password = !db_passwd and
     ip = !db_ip and
     port = !db_port and
     autocommit = !default_db_autocommit and
-    unlog = !!default_db_memory>
+    unlog = !!default_db_memory >
+<else if !db_type == psql then connect dbms !db_name where
+    type=!db_type and
+    user = !db_user and
+    password = !db_passwd and
+    ip = !db_ip and
+    port = !db_port >
 else connect dbms !db_name where type=!db_type
 
 
